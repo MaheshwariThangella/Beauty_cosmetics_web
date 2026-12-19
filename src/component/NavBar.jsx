@@ -13,7 +13,6 @@ function NavBar() {
     });
 
 
-    // Refresh login details when login/logout happens
     useEffect(() => {
 
         function updateUser() {
@@ -24,7 +23,6 @@ function NavBar() {
 
         }
 
-        // Listen for login and logout updates
         window.addEventListener("storage", updateUser);
         window.addEventListener("authChanged", updateUser);
 
@@ -38,7 +36,7 @@ function NavBar() {
     }, []);
 
 
-    // Search products
+   
     function handleSearch(e) {
 
         e.preventDefault();
@@ -60,7 +58,7 @@ function NavBar() {
     }
 
 
-    // Logout customer
+    
     function handleLogout() {
 
         localStorage.removeItem("loggedInUser");
@@ -85,7 +83,7 @@ function NavBar() {
 
             <div className="container-fluid">
 
-                {/* Logo */}
+                
 
                 <Link className="navbar-brand" to="/">
 
@@ -99,7 +97,7 @@ function NavBar() {
                 </Link>
 
 
-                {/* Toggle Button */}
+               
 
                 <button
                     className="navbar-toggler"
@@ -116,14 +114,14 @@ function NavBar() {
                 </button>
 
 
-                {/* Navbar Content */}
+              
 
                 <div
                     className="collapse navbar-collapse"
                     id="navbarSupportedContent"
                 >
 
-                    {/* Navigation Links */}
+                 
 
                     <ul className="navbar-nav me-auto mb-2 mb-lg-0">
 
@@ -147,7 +145,7 @@ function NavBar() {
                     </ul>
 
 
-                    {/* Search */}
+                    
 
                     <form
                         className="d-flex me-lg-4 mb-3 mb-lg-0"
@@ -178,12 +176,12 @@ function NavBar() {
                     </form>
 
 
-                    {/* Account, Wishlist and Cart */}
+                    
 
                     <ul className="navbar-nav flex-row align-items-center gap-3">
 
 
-                        {/* My Account */}
+                       
 
                         <li className="nav-item dropdown">
 
@@ -229,7 +227,7 @@ function NavBar() {
                                         </li>
 
 
-                                        {/* My Orders */}
+                                       
 
                                         <li>
 
@@ -246,7 +244,7 @@ function NavBar() {
                                         </li>
 
 
-                                        {/* My Profile */}
+                                       
 
                                         <li>
 
@@ -268,7 +266,7 @@ function NavBar() {
                                         </li>
 
 
-                                        {/* Logout */}
+                                       
 
                                         <li>
 
@@ -328,7 +326,7 @@ function NavBar() {
                         </li>
 
 
-                        {/* Wishlist */}
+                        
 
                         <li className="nav-item">
 
@@ -346,7 +344,7 @@ function NavBar() {
                         </li>
 
 
-                        {/* Cart */}
+                        
 
                         <li className="nav-item">
 

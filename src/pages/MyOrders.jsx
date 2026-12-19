@@ -10,7 +10,7 @@ function MyOrders() {
         localStorage.getItem("loggedInUser")
     );
 
-    const [orders] = useState(() => {
+    const [orders, setOrders] = useState(() => {
 
         const allOrders = JSON.parse(
             localStorage.getItem("orders")
@@ -40,7 +40,65 @@ function MyOrders() {
 
     }
 
-   
+    // CANCEL ORDER FUNCTION
+    function cancelOrder(orderId) {
+
+        const confirmCancel = window.confirm(
+            "Are you sure you want to cancel this order?"
+        );
+
+        if (!confirmCancel) {
+            return;
+        }
+
+        // Get all orders from Local Storage
+        const allOrders = JSON.parse(
+            localStorage.getItem("orders")
+        ) || [];
+
+        // Update the selected order
+        const updatedOrders = allOrders.map((order) => {
+
+            if (order.orderId === orderId) {
+
+                return {
+                    ...order,
+
+                    status: "Cancelled",
+
+                    cancellationDetails: {
+                        isCancelled: true,
+                        cancelledAt: new Date().toISOString(),
+                        reason: "Cancelled by customer"
+                    }
+                };
+
+            }
+
+            return order;
+
+        });
+
+        // Save updated orders in Local Storage
+        localStorage.setItem(
+            "orders",
+            JSON.stringify(updatedOrders)
+        );
+
+        // Update the screen immediately
+        setOrders(
+            updatedOrders
+                .filter(
+                    (order) =>
+                        order.customer?.email === loggedInUser.email
+                )
+                .reverse()
+        );
+
+        alert("Your order has been cancelled successfully!");
+
+    }
+
     if (!loggedInUser) {
 
         return (
@@ -77,7 +135,6 @@ function MyOrders() {
 
     }
 
-    
     if (orders.length === 0) {
 
         return (
@@ -127,143 +184,212 @@ function MyOrders() {
                 Welcome, {loggedInUser.name}! Here are your orders.
             </p>
 
-            {orders.map((order) => (
+            {orders.map((order) => {
 
-                <div
-                    className="card border-0 shadow-sm mb-4"
-                    key={order.orderId}
-                >
+                const status = String(order.status || "").toLowerCase();
 
-                    <div className="card-header bg-white p-3">
+                const canCancel = ![
+                    "cancelled",
+                    "delivered",
+                    "shipped"
+                ].includes(status);
 
-                        <div className="row g-3">
+                return (
 
-                            <div className="col-6 col-md-3">
+                    <div
+                        className="card border-0 shadow-sm mb-4"
+                        key={order.orderId}
+                    >
 
-                                <small className="text-muted">
-                                    ORDER ID
-                                </small>
+                        <div className="card-header bg-white p-3">
 
-                                <p className="fw-semibold mb-0">
-                                    {order.orderId}
-                                </p>
+                            <div className="row g-3">
 
-                            </div>
-
-                            <div className="col-6 col-md-3">
-
-                                <small className="text-muted">
-                                    ORDER DATE
-                                </small>
-
-                                <p className="fw-semibold mb-0">
-                                    {order.orderDate}
-                                </p>
-
-                            </div>
-
-                            <div className="col-6 col-md-3">
-
-                                <small className="text-muted">
-                                    TOTAL AMOUNT
-                                </small>
-
-                                <p className="fw-semibold mb-0">
-                                    ₹{order.totalAmount.toLocaleString("en-IN")}
-                                </p>
-
-                            </div>
-
-                            <div className="col-6 col-md-3">
-
-                                <small className="text-muted">
-                                    ORDER STATUS
-                                </small>
-
-                                <p className="mb-0">
-                                    <span className="badge bg-success">
-                                        {order.status}
-                                    </span>
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    
-
-                    <div className="card-body p-3">
-
-                        {order.products.map((item) => (
-
-                            <div
-                                className="d-flex align-items-center gap-3 mb-3"
-                                key={item.product.id}
-                            >
-
-                                <img
-                                    src={item.product.thumbnail}
-                                    alt={item.product.title}
-                                    style={{
-                                        width: "85px",
-                                        height: "85px",
-                                        objectFit: "contain"
-                                    }}
-                                />
-
-                                <div className="flex-grow-1">
-
-                                    <h6 className="fw-semibold mb-1">
-                                        {item.product.title}
-                                    </h6>
+                                <div className="col-6 col-md-3">
 
                                     <small className="text-muted">
-                                        Quantity: {item.quantity}
+                                        ORDER ID
                                     </small>
 
-                                    <p className="fw-bold mb-0 mt-1">
-                                        ₹{(
-                                            getPrice(item.product) *
-                                            item.quantity
-                                        ).toLocaleString("en-IN")}
+                                    <p className="fw-semibold mb-0">
+                                        {order.orderId}
+                                    </p>
+
+                                </div>
+
+                                <div className="col-6 col-md-3">
+
+                                    <small className="text-muted">
+                                        ORDER DATE
+                                    </small>
+
+                                    <p className="fw-semibold mb-0">
+                                        {order.orderDate}
+                                    </p>
+
+                                </div>
+
+                                <div className="col-6 col-md-3">
+
+                                    <small className="text-muted">
+                                        TOTAL AMOUNT
+                                    </small>
+
+                                    <p className="fw-semibold mb-0">
+                                        ₹{order.totalAmount.toLocaleString("en-IN")}
+                                    </p>
+
+                                </div>
+
+                                <div className="col-6 col-md-3">
+
+                                    <small className="text-muted">
+                                        ORDER STATUS
+                                    </small>
+
+                                    <p className="mb-0">
+
+                                        <span
+                                            className={`badge ${
+                                                status === "cancelled"
+                                                    ? "bg-danger"
+                                                    : status === "delivered"
+                                                    ? "bg-success"
+                                                    : "bg-warning text-dark"
+                                            }`}
+                                        >
+                                            {order.status}
+                                        </span>
+
                                     </p>
 
                                 </div>
 
                             </div>
 
-                        ))}
+                        </div>
 
-                        <hr />
+                        <div className="card-body p-3">
 
-                       
+                            {order.products.map((item) => (
 
-                        <h6 className="fw-bold">
-                            Delivery Address
-                        </h6>
+                                <div
+                                    className="d-flex align-items-center gap-3 mb-3"
+                                    key={item.product.id}
+                                >
 
-                        <p className="text-muted mb-1">
-                            {order.address.name}
-                        </p>
+                                    <img
+                                        src={item.product.thumbnail}
+                                        alt={item.product.title}
+                                        style={{
+                                            width: "85px",
+                                            height: "85px",
+                                            objectFit: "contain"
+                                        }}
+                                    />
 
-                        <p className="text-muted mb-1">
-                            {order.address.house}, {order.address.area},
-                            {" "}{order.address.city},
-                            {" "}{order.address.state}
-                            {" - "}{order.address.pincode}
-                        </p>
+                                    <div className="flex-grow-1">
 
-                        <p className="text-muted mb-0">
-                            Mobile: {order.address.mobile}
-                        </p>
+                                        <h6 className="fw-semibold mb-1">
+                                            {item.product.title}
+                                        </h6>
+
+                                        <small className="text-muted">
+                                            Quantity: {item.quantity}
+                                        </small>
+
+                                        <p className="fw-bold mb-0 mt-1">
+                                            ₹{(
+                                                getPrice(item.product) *
+                                                item.quantity
+                                            ).toLocaleString("en-IN")}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            ))}
+
+                            <hr />
+
+                            <h6 className="fw-bold">
+                                Delivery Address
+                            </h6>
+
+                            <p className="text-muted mb-1">
+                                {order.address.name}
+                            </p>
+
+                            <p className="text-muted mb-1">
+                                {order.address.house}, {order.address.area},
+                                {" "}{order.address.city},
+                                {" "}{order.address.state}
+                                {" - "}{order.address.pincode}
+                            </p>
+
+                            <p className="text-muted mb-3">
+                                Mobile: {order.address.mobile}
+                            </p>
+
+                            {/* CANCELLATION DETAILS */}
+
+                            {order.cancellationDetails?.isCancelled && (
+
+                                <div className="alert alert-danger mt-3">
+
+                                    <h6 className="fw-bold">
+                                        <i className="fa-solid fa-circle-xmark me-2"></i>
+                                        Order Cancellation Details
+                                    </h6>
+
+                                    <p className="mb-1">
+                                        <strong>Status:</strong> Cancelled
+                                    </p>
+
+                                    <p className="mb-1">
+                                        <strong>Reason:</strong>{" "}
+                                        {order.cancellationDetails.reason}
+                                    </p>
+
+                                    <p className="mb-0">
+                                        <strong>Cancelled At:</strong>{" "}
+                                        {new Date(
+                                            order.cancellationDetails.cancelledAt
+                                        ).toLocaleString("en-IN")}
+                                    </p>
+
+                                </div>
+
+                            )}
+
+                            {/* CANCEL ORDER BUTTON */}
+
+                            {canCancel ? (
+
+                                <button
+                                    className="btn btn-outline-danger mt-2"
+                                    onClick={() => cancelOrder(order.orderId)}
+                                >
+                                    <i className="fa-solid fa-xmark me-2"></i>
+                                    Cancel Order
+                                </button>
+
+                            ) : status === "cancelled" ? (
+
+                                <p className="text-danger fw-semibold mb-0">
+                                    This order has been cancelled.
+                                </p>
+
+                            ) : null}
+
+                        </div>
 
                     </div>
 
-                </div>
+                );
 
-            ))}
+            })}
 
             <button
                 className="btn text-white"

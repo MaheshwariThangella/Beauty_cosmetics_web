@@ -6,12 +6,10 @@ function Cart() {
 
     const navigate = useNavigate();
 
-    // Get cart products from localStorage
     const [cart, setCart] = useState(() =>
         JSON.parse(localStorage.getItem("cart")) || []
     );
 
-    // Convert product price into demo INR price
     function getPrice(product) {
 
         const originalPrice = product.price * 85;
@@ -24,7 +22,7 @@ function Cart() {
 
     }
 
-    // Update cart in state and localStorage
+   
     function updateCart(updatedCart) {
 
         setCart(updatedCart);
@@ -36,7 +34,7 @@ function Cart() {
 
     }
 
-    // Increase product quantity
+
     function increaseQuantity(productId) {
 
         const updatedCart = cart.map((item) => {
@@ -58,7 +56,6 @@ function Cart() {
 
     }
 
-    // Decrease product quantity
     function decreaseQuantity(productId) {
 
         const updatedCart = cart
@@ -82,7 +79,6 @@ function Cart() {
 
     }
 
-    // Remove product from cart
     function removeProduct(productId) {
 
         const updatedCart = cart.filter(
@@ -93,7 +89,6 @@ function Cart() {
 
     }
 
-    // Calculate subtotal
     const subtotal = cart.reduce(
         (total, item) =>
             total + getPrice(item.product) * item.quantity,
@@ -104,7 +99,6 @@ function Cart() {
 
     const totalAmount = subtotal + deliveryCharge;
 
-    // Empty cart
     if (cart.length === 0) {
 
         return (
@@ -158,7 +152,6 @@ function Cart() {
 
             <div className="row g-4">
 
-                {/* Cart Products */}
 
                 <div className="col-lg-8">
 
@@ -173,7 +166,6 @@ function Cart() {
 
                                 <div className="row align-items-center">
 
-                                    {/* Product Image */}
 
                                     <div className="col-4 col-md-3">
 
@@ -190,7 +182,6 @@ function Cart() {
 
                                     </div>
 
-                                    {/* Product Information */}
 
                                     <div className="col-8 col-md-5">
 
@@ -218,7 +209,6 @@ function Cart() {
 
                                     </div>
 
-                                    {/* Quantity Controls */}
 
                                     <div className="col-12 col-md-4 mt-3 mt-md-0">
 
@@ -277,7 +267,6 @@ function Cart() {
 
                 </div>
 
-                {/* Order Summary */}
 
                 <div className="col-lg-4">
 
