@@ -1,7 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-    Link,
     useNavigate,
     useParams,
     useSearchParams
@@ -129,7 +128,6 @@ function Products() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    const [sortBy, setSortBy] = useState("default");
     const [maxPrice, setMaxPrice] = useState(20000);
 
     const [wishlist, setWishlist] = useState(() =>
@@ -266,16 +264,18 @@ function Products() {
 
     }, []);
 
-    // Search, category filtering and sorting
+    // Search, category filtering and price filtering
     const filteredProducts = useMemo(() => {
         let result = [...products];
 
+        // Category filtering
         if (category) {
             result = result.filter(
                 product => product.category === category
             );
         }
 
+        // Search filtering
         if (searchQuery.trim()) {
             const search = searchQuery.toLowerCase().trim();
 
@@ -297,32 +297,9 @@ function Products() {
             product => getDiscountedINRPrice(product) <= maxPrice
         );
 
-        // Sorting
-        if (sortBy === "low") {
-            result.sort(
-                (a, b) =>
-                    getDiscountedINRPrice(a) -
-                    getDiscountedINRPrice(b)
-            );
-        }
-
-        if (sortBy === "high") {
-            result.sort(
-                (a, b) =>
-                    getDiscountedINRPrice(b) -
-                    getDiscountedINRPrice(a)
-            );
-        }
-
-        if (sortBy === "rating") {
-            result.sort(
-                (a, b) => (b.rating || 0) - (a.rating || 0)
-            );
-        }
-
         return result;
 
-    }, [products, category, searchQuery, sortBy, maxPrice]);
+    }, [products, category, searchQuery, maxPrice]);
 
     // Heading
     let heading = "All Beauty Products";
@@ -462,35 +439,60 @@ function Products() {
 
                             <hr />
 
-                            {/* Categories */}
-                            <h6 className="fw-bold">Categories</h6>
+                            {/* Categories Dropdown */}
+                            <h6 className="fw-bold mb-3">Categories</h6>
 
-                            <div className="list-group mb-3">
+                            <div className="dropdown mb-3">
+                                <button
+                                    className="btn btn-outline-secondary dropdown-toggle w-100 text-start"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                >
+                                    {category
+                                        ? ({
+                                            makeup: "Makeup",
+                                            skincare: "Skincare",
+                                            fragrance: "Fragrance",
+                                            haircare: "Haircare",
+                                            bodycare: "Body Care"
+                                        }[category] || "Select Category")
+                                        : "All Products"}
+                                </button>
 
-                                <Link to="/products" className="list-group-item">
-                                    All Products
-                                </Link>
+                                <ul className="dropdown-menu w-100">
 
-                                <Link to="/products/makeup" className="list-group-item">
-                                    Makeup
-                                </Link>
+                                    <li>
+                                        <button
+                                            type="button"
+                                            className="dropdown-item"
+                                            onClick={() => navigate("/products")}
+                                        >
+                                            All Products
+                                        </button>
+                                    </li>
 
-                                <Link to="/products/skincare" className="list-group-item">
-                                    Skincare
-                                </Link>
+                                    {[
+                                        { label: "Makeup", value: "makeup" },
+                                        { label: "Skincare", value: "skincare" },
+                                        { label: "Fragrance", value: "fragrance" },
+                                        { label: "Haircare", value: "haircare" },
+                                        { label: "Body Care", value: "bodycare" }
+                                    ].map(item => (
+                                        <li key={item.value}>
+                                            <button
+                                                type="button"
+                                                className="dropdown-item"
+                                                onClick={() =>
+                                                    navigate(`/products/${item.value}`)
+                                                }
+                                            >
+                                                {item.label}
+                                            </button>
+                                        </li>
+                                    ))}
 
-                                <Link to="/products/fragrance" className="list-group-item">
-                                    Fragrance
-                                </Link>
-
-                                <Link to="/products/haircare" className="list-group-item">
-                                    Haircare
-                                </Link>
-
-                                <Link to="/products/bodycare" className="list-group-item">
-                                    Body Care
-                                </Link>
-
+                                </ul>
                             </div>
 
                             <hr />
@@ -580,7 +582,6 @@ function Products() {
                                 className="btn btn-outline-secondary btn-sm"
                                 onClick={() => {
                                     setMaxPrice(20000);
-                                    setSortBy("default");
                                 }}
                             >
                                 Clear Filters
@@ -593,23 +594,11 @@ function Products() {
                     {/* Products */}
                     <div className="col-lg-10">
 
-                        <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                        <div className="d-flex align-items-center mb-4">
 
                             <p className="text-muted mb-0">
                                 Showing {filteredProducts.length} products
                             </p>
-
-                            <select
-                                className="form-select"
-                                style={{ width: "210px" }}
-                                value={sortBy}
-                                onChange={e => setSortBy(e.target.value)}
-                            >
-                                <option value="default">Sort By</option>
-                                <option value="low">Price: Low to High</option>
-                                <option value="high">Price: High to Low</option>
-                                <option value="rating">Top Rated</option>
-                            </select>
 
                         </div>
 
@@ -644,7 +633,7 @@ function Products() {
                                                 style={{ height: "220px" }}
                                             >
 
-                                                {/* UPDATED: Click image to open product details */}
+                                                {/* Click image to open product details */}
                                                 <img
                                                     src={
                                                         product.thumbnail ||
