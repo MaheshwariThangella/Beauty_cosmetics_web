@@ -6,12 +6,10 @@ function MyOrders() {
 
     const navigate = useNavigate();
 
-    // Get logged-in customer
     const loggedInUser = JSON.parse(
         localStorage.getItem("loggedInUser")
     );
 
-    // Get all orders
     const [orders] = useState(() => {
 
         const allOrders = JSON.parse(
@@ -22,7 +20,6 @@ function MyOrders() {
             return [];
         }
 
-        // Show only this customer's orders
         return allOrders
             .filter(
                 (order) =>
@@ -32,7 +29,6 @@ function MyOrders() {
 
     });
 
-    // Convert product price into demo INR
     function getPrice(product) {
 
         const originalPrice = product.price * 85;
@@ -44,7 +40,7 @@ function MyOrders() {
 
     }
 
-    // If customer is not logged in
+   
     if (!loggedInUser) {
 
         return (
@@ -81,7 +77,7 @@ function MyOrders() {
 
     }
 
-    // If no orders
+    
     if (orders.length === 0) {
 
         return (
@@ -196,7 +192,7 @@ function MyOrders() {
 
                     </div>
 
-                    {/* Ordered Products */}
+                    
 
                     <div className="card-body p-3">
 
@@ -242,7 +238,7 @@ function MyOrders() {
 
                         <hr />
 
-                        {/* Delivery Address */}
+                       
 
                         <h6 className="fw-bold">
                             Delivery Address

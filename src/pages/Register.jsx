@@ -29,10 +29,8 @@ function Register() {
             return;
         }
 
-        // Get already registered users
         let users = JSON.parse(localStorage.getItem("users")) || [];
 
-        // Check whether email already exists
         let existingUser = users.find(
             (u) => u.email === user.email
         );
@@ -42,7 +40,6 @@ function Register() {
             return;
         }
 
-        // Store user details
         let newUser = {
             name: user.name,
             email: user.email,

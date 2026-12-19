@@ -26,7 +26,6 @@ const formatINR = (amount) =>
         maximumFractionDigits: 0
     }).format(amount);
 
-// Demo prices for products without a retail price
 function getDemoPrice(category, code) {
     const prices = {
         makeup: 8.99,
@@ -43,7 +42,6 @@ function getDemoPrice(category, code) {
     return prices[category] + (hash % 8);
 }
 
-// Convert Makeup API product into our GlamCart format
 function normalizeMakeupProduct(item, index) {
     const price = Number.parseFloat(item.price);
 
@@ -67,7 +65,6 @@ function normalizeMakeupProduct(item, index) {
     };
 }
 
-// Identify category of Open Beauty Facts products
 function getBeautyCategory(item, term) {
     const text = [
         term,
@@ -91,7 +88,6 @@ function getBeautyCategory(item, term) {
     return "skincare";
 }
 
-// Convert Open Beauty Facts product into our GlamCart format
 function normalizeBeautyProduct(item, term, index) {
     const category = getBeautyCategory(item, term);
     const code = item.code || `${term}-${index}`;
@@ -134,7 +130,6 @@ function Products() {
         JSON.parse(localStorage.getItem("wishlist")) || []
     );
 
-    // Fetch products from multiple APIs
     useEffect(() => {
         let cancelled = false;
 
@@ -152,7 +147,6 @@ function Products() {
             ];
 
             try {
-                // Makeup API
                 const makeupPromise = fetch(
                     "https://makeup-api.herokuapp.com/api/v1/products.json"
                 ).then(response => {
@@ -163,7 +157,6 @@ function Products() {
                     return response.json();
                 });
 
-                // Open Beauty Facts API
                 const beautyPromises = beautySearches.map(async term => {
                     const params = new URLSearchParams({
                         search_terms: term,
@@ -190,7 +183,6 @@ function Products() {
                     };
                 });
 
-                // Allow one API to fail without losing the other
                 const results = await Promise.allSettled([
                     makeupPromise,
                     ...beautyPromises
@@ -198,7 +190,6 @@ function Products() {
 
                 let allProducts = [];
 
-                // Makeup products
                 if (results[0].status === "fulfilled") {
                     const makeupProducts = results[0].value;
 
@@ -209,7 +200,6 @@ function Products() {
                     );
                 }
 
-                // Open Beauty Facts products
                 results.slice(1).forEach(result => {
                     if (result.status !== "fulfilled") return;
 
@@ -227,7 +217,6 @@ function Products() {
                     allProducts.push(...convertedProducts);
                 });
 
-                // Remove duplicate IDs
                 const uniqueProducts = [
                     ...new Map(
                         allProducts.map(item => [item.id, item])
@@ -264,18 +253,15 @@ function Products() {
 
     }, []);
 
-    // Search, category filtering and price filtering
     const filteredProducts = useMemo(() => {
         let result = [...products];
 
-        // Category filtering
         if (category) {
             result = result.filter(
                 product => product.category === category
             );
         }
 
-        // Search filtering
         if (searchQuery.trim()) {
             const search = searchQuery.toLowerCase().trim();
 
@@ -292,7 +278,6 @@ function Products() {
             });
         }
 
-        // Price filtering
         result = result.filter(
             product => getDiscountedINRPrice(product) <= maxPrice
         );
@@ -301,7 +286,6 @@ function Products() {
 
     }, [products, category, searchQuery, maxPrice]);
 
-    // Heading
     let heading = "All Beauty Products";
 
     if (category === "makeup") heading = "Makeup Products";
@@ -314,7 +298,6 @@ function Products() {
         heading = `Search Results for "${searchQuery}"`;
     }
 
-    // Add product to cart
     function addProductToCart(product) {
         let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
@@ -334,7 +317,6 @@ function Products() {
         localStorage.setItem("cart", JSON.stringify(cart));
     }
 
-    // Shopping actions
     function handleShoppingAction(type, product) {
         const loggedInUser = JSON.parse(
             localStorage.getItem("loggedInUser")
@@ -403,7 +385,6 @@ function Products() {
                 </p>
             )}
 
-            {/* Loading */}
             {loading && (
                 <div className="text-center py-5">
                     <div className="spinner-border text-danger"></div>
@@ -413,7 +394,6 @@ function Products() {
                 </div>
             )}
 
-            {/* Error */}
             {error && !loading && (
                 <div className="alert alert-danger">
                     {error}
@@ -430,7 +410,6 @@ function Products() {
             {!loading && !error && (
                 <div className="row">
 
-                    {/* Filters */}
                     <div className="col-lg-2 mb-4">
 
                         <div className="card border-0 shadow-sm p-3">
@@ -439,7 +418,7 @@ function Products() {
 
                             <hr />
 
-                            {/* Categories Dropdown */}
+                           
                             <h6 className="fw-bold mb-3">Categories</h6>
 
                             <div className="dropdown mb-3">
@@ -497,7 +476,7 @@ function Products() {
 
                             <hr />
 
-                            {/* Price Filter */}
+                            
                             <h6 className="fw-bold mb-3">Price</h6>
 
                             <div className="form-check mb-2">
@@ -577,7 +556,6 @@ function Products() {
 
                             <hr />
 
-                            {/* Clear Filters */}
                             <button
                                 className="btn btn-outline-secondary btn-sm"
                                 onClick={() => {
@@ -591,7 +569,6 @@ function Products() {
 
                     </div>
 
-                    {/* Products */}
                     <div className="col-lg-10">
 
                         <div className="d-flex align-items-center mb-4">
@@ -633,7 +610,6 @@ function Products() {
                                                 style={{ height: "220px" }}
                                             >
 
-                                                {/* Click image to open product details */}
                                                 <img
                                                     src={
                                                         product.thumbnail ||

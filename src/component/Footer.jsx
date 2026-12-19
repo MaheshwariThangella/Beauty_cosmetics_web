@@ -9,7 +9,7 @@ function Footer() {
 
                 <div className="row">
 
-                    {/* Brand Section */}
+                    
                     <div className="col-lg-4 col-md-6 mb-4">
 
                         <h3 className="fw-bold" style={{ color: "#e88ab5" }}>
@@ -23,7 +23,7 @@ function Footer() {
                             fragrances at GlamCart.
                         </p>
 
-                        {/* Social Media */}
+                       
                         <div className="d-flex gap-3 fs-4">
 
                             <a href="https://www.instagram.com/"
@@ -58,7 +58,7 @@ function Footer() {
 
                     </div>
 
-                    {/* Quick Links */}
+                    
                     <div className="col-lg-2 col-md-6 mb-4">
 
                         <h5 className="fw-bold mb-3">Quick Links</h5>
@@ -99,7 +99,7 @@ function Footer() {
 
                     </div>
 
-                    {/* Categories */}
+                    
                     <div className="col-lg-3 col-md-6 mb-4">
 
                         <h5 className="fw-bold mb-3">Categories</h5>
@@ -140,7 +140,7 @@ function Footer() {
 
                     </div>
 
-                    {/* Contact Section */}
+                   
                     <div className="col-lg-3 col-md-6 mb-4">
 
                         <h5 className="fw-bold mb-3">Contact Us</h5>
@@ -169,7 +169,7 @@ function Footer() {
 
                 <hr className="border-secondary" />
 
-                {/* Customer Support and Shopping Benefits */}
+                
                 <div className="row align-items-center text-center">
 
                     <div className="col-md-6 mb-3">
@@ -212,7 +212,7 @@ function Footer() {
 
                 <hr className="border-secondary" />
 
-                {/* Copyright */}
+                
                 <div className="text-center">
 
                     <p className="mb-1">

@@ -6,17 +6,14 @@ function Checkout() {
 
     const navigate = useNavigate();
 
-    // Get logged-in customer
     const loggedInUser = JSON.parse(
         localStorage.getItem("loggedInUser")
     );
 
-    // Get cart products
     const cart = JSON.parse(
         localStorage.getItem("cart")
     ) || [];
 
-    // Calculate product price in demo INR
     function getPrice(product) {
         return Math.round(
             product.price * 85 *
@@ -24,14 +21,12 @@ function Checkout() {
         );
     }
 
-    // Calculate total
     const totalAmount = cart.reduce(
         (total, item) =>
             total + getPrice(item.product) * item.quantity,
         0
     );
 
-    // Delivery details
     const [address, setAddress] = useState({
         name: loggedInUser?.name || "",
         mobile: loggedInUser?.mobile || "",
@@ -45,7 +40,6 @@ function Checkout() {
     const [paymentMethod, setPaymentMethod] = useState("COD");
 
 
-    // Handle address input
     function handleChange(e) {
 
         const { name, value } = e.target;
@@ -58,7 +52,6 @@ function Checkout() {
     }
 
 
-    // Place order
     function handlePlaceOrder(e) {
 
         e.preventDefault();
@@ -86,7 +79,6 @@ function Checkout() {
             status: "Order Placed"
         };
 
-        // Save order
         let orders = JSON.parse(
             localStorage.getItem("orders")
         ) || [];
@@ -98,10 +90,8 @@ function Checkout() {
             JSON.stringify(orders)
         );
 
-        // Clear cart after successful order
         localStorage.removeItem("cart");
 
-        // Save latest order for confirmation page
         localStorage.setItem(
             "latestOrder",
             JSON.stringify(newOrder)
@@ -112,7 +102,6 @@ function Checkout() {
     }
 
 
-    // If cart is empty
     if (cart.length === 0) {
 
         return (
@@ -150,7 +139,6 @@ function Checkout() {
 
             <div className="row g-4">
 
-                {/* Delivery Details */}
 
                 <div className="col-lg-7">
 
@@ -298,7 +286,6 @@ function Checkout() {
                             </div>
 
 
-                            {/* Payment Method */}
 
                             <h4 className="fw-bold mb-3">
                                 Payment Method
@@ -343,7 +330,6 @@ function Checkout() {
                 </div>
 
 
-                {/* Order Summary */}
 
                 <div className="col-lg-5">
 

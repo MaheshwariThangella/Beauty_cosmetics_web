@@ -6,13 +6,11 @@ function Wishlist() {
 
     const navigate = useNavigate();
 
-    // Get wishlist products from localStorage
     const [wishlist, setWishlist] = useState(() =>
         JSON.parse(localStorage.getItem("wishlist")) || []
     );
 
 
-    // Convert product price into demo INR price
     function getPrice(product) {
 
         const originalPrice = product.price * 85;
@@ -26,7 +24,6 @@ function Wishlist() {
     }
 
 
-    // Update wishlist
     function updateWishlist(updatedWishlist) {
 
         setWishlist(updatedWishlist);
@@ -39,7 +36,6 @@ function Wishlist() {
     }
 
 
-    // Remove product from wishlist
     function removeProduct(productId) {
 
         const updatedWishlist = wishlist.filter(
@@ -51,14 +47,12 @@ function Wishlist() {
     }
 
 
-    // Add wishlist product to cart
     function moveToCart(product) {
 
         const loggedInUser = JSON.parse(
             localStorage.getItem("loggedInUser")
         );
 
-        // Ask customer to login
         if (!loggedInUser) {
 
             localStorage.setItem(
@@ -77,7 +71,6 @@ function Wishlist() {
         }
 
 
-        // Get existing cart
         let cart = JSON.parse(
             localStorage.getItem("cart")
         ) || [];
@@ -108,7 +101,6 @@ function Wishlist() {
         );
 
 
-        // Remove product from wishlist
         const updatedWishlist = wishlist.filter(
             (item) => item.id !== product.id
         );
@@ -123,7 +115,6 @@ function Wishlist() {
     }
 
 
-    // Empty Wishlist
     if (wishlist.length === 0) {
 
         return (
@@ -185,7 +176,6 @@ function Wishlist() {
 
                         <div className="card h-100 border-0 shadow-sm">
 
-                            {/* Product Image */}
 
                             <div
                                 className="position-relative bg-white"
@@ -212,7 +202,6 @@ function Wishlist() {
                             </div>
 
 
-                            {/* Product Details */}
 
                             <div className="card-body d-flex flex-column">
 
@@ -232,7 +221,6 @@ function Wishlist() {
                                 </h5>
 
 
-                                {/* Move to Cart */}
 
                                 <button
                                     className="btn text-white btn-sm mt-auto"
@@ -244,7 +232,6 @@ function Wishlist() {
                                 </button>
 
 
-                                {/* Remove Button */}
 
                                 <button
                                     className="btn btn-outline-danger btn-sm mt-2"

@@ -29,7 +29,6 @@ function ProductDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // Fetch product details
     useEffect(() => {
 
         async function fetchProduct() {
@@ -45,7 +44,6 @@ function ProductDetails() {
                     "body lotion"
                 ];
 
-                // Fetch Makeup API
                 const makeupResponse = await fetch(
                     "https://makeup-api.herokuapp.com/api/v1/products.json"
                 );
@@ -77,7 +75,6 @@ function ProductDetails() {
                     return;
                 }
 
-                // Fetch Open Beauty Facts products
                 const results = await Promise.allSettled(
                     searches.map(async term => {
 
@@ -193,7 +190,6 @@ function ProductDetails() {
 
     }, [id]);
 
-    // Add product to cart
     function addProductToCart(selectedProduct) {
 
         let cart = JSON.parse(
@@ -224,7 +220,6 @@ function ProductDetails() {
 
     }
 
-    // Check login
     function getLoggedInUser() {
 
         return JSON.parse(
@@ -233,7 +228,6 @@ function ProductDetails() {
 
     }
 
-    // Add to Cart
     function addToCart() {
 
         if (!product) return;
@@ -263,7 +257,6 @@ function ProductDetails() {
 
     }
 
-    // Buy Now
     function buyNow() {
 
         if (!product) {
@@ -290,15 +283,13 @@ function ProductDetails() {
             return;
         }
 
-        // Add the selected product to cart
         addProductToCart(product);
 
-        // Go to checkout
         navigate("/checkout");
 
     }
 
-    // Add to Wishlist
+    
     function addToWishlist() {
 
         if (!product) return;
@@ -353,7 +344,7 @@ function ProductDetails() {
 
     }
 
-    // Loading screen
+   
     if (loading) {
 
         return (
@@ -370,7 +361,7 @@ function ProductDetails() {
 
     }
 
-    // Error screen
+
     if (error || !product) {
 
         return (
@@ -407,7 +398,6 @@ function ProductDetails() {
 
             <div className="row g-5">
 
-                {/* Product Image */}
                 <div className="col-md-6">
 
                     <div
@@ -436,7 +426,6 @@ function ProductDetails() {
 
                 </div>
 
-                {/* Product Information */}
                 <div className="col-md-6">
 
                     <small className="text-muted">
@@ -490,7 +479,6 @@ function ProductDetails() {
                         {product.description}
                     </p>
 
-                    {/* Shopping Buttons */}
                     <div className="d-grid gap-3 mt-4">
 
                         <button

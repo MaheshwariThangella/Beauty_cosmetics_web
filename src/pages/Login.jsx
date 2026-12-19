@@ -13,7 +13,6 @@ function Login() {
 
     const [error, setError] = useState("");
 
-    // Update input values
     function handleChange(e) {
 
         const { name, value } = e.target;
@@ -25,7 +24,6 @@ function Login() {
 
     }
 
-    // Add product to cart
     function addProductToCart(product) {
 
         let cart = JSON.parse(
@@ -56,19 +54,16 @@ function Login() {
 
     }
 
-    // Login form submission
     function handleLogin(e) {
 
         e.preventDefault();
 
         setError("");
 
-        // Get registered users
         const users = JSON.parse(
             localStorage.getItem("users")
         ) || [];
 
-        // Check email and password
         const validUser = users.find(
             (user) =>
                 user.email === loginData.email.trim() &&
@@ -82,7 +77,6 @@ function Login() {
 
         }
 
-        // Save logged-in customer details
         const loggedInUser = {
             name: validUser.name,
             email: validUser.email,
@@ -94,17 +88,14 @@ function Login() {
             JSON.stringify(loggedInUser)
         );
 
-        // Refresh Navbar after successful login
         window.dispatchEvent(new Event("authChanged"));
 
-        // Get pending shopping action
         const pendingAction = JSON.parse(
             localStorage.getItem("pendingAction")
         );
 
         if (pendingAction) {
 
-            // Add selected product to cart
             if (
                 pendingAction.type === "cart" ||
                 pendingAction.type === "buyNow"
@@ -114,7 +105,6 @@ function Login() {
 
             }
 
-            // Add selected product to wishlist
             if (pendingAction.type === "wishlist") {
 
                 let wishlist = JSON.parse(
@@ -138,10 +128,8 @@ function Login() {
 
             }
 
-            // Remove pending action after processing
             localStorage.removeItem("pendingAction");
 
-            // Continue customer's selected action
             if (pendingAction.type === "buyNow") {
 
                 navigate("/checkout");
@@ -162,7 +150,6 @@ function Login() {
 
         } else {
 
-            // Normal login
             navigate("/");
 
         }
@@ -194,7 +181,6 @@ function Login() {
 
                         </div>
 
-                        {/* Error Message */}
 
                         {error && (
 
@@ -204,7 +190,6 @@ function Login() {
 
                         )}
 
-                        {/* Login Form */}
 
                         <form onSubmit={handleLogin}>
 

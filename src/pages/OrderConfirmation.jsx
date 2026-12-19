@@ -5,12 +5,12 @@ function OrderConfirmation() {
 
     const navigate = useNavigate();
 
-    // Get latest placed order
+    
     const order = JSON.parse(
         localStorage.getItem("latestOrder")
     );
 
-    // If no order is available
+   
     if (!order) {
 
         return (
@@ -47,7 +47,7 @@ function OrderConfirmation() {
 
                     <div className="card shadow-sm border-0 p-4 p-md-5">
 
-                        {/* Success Message */}
+                        
 
                         <div className="text-center mb-4">
 
@@ -80,7 +80,7 @@ function OrderConfirmation() {
 
                         <hr />
 
-                        {/* Order Details */}
+                        
 
                         <h5 className="fw-bold mb-3">
                             Order Details
@@ -138,7 +138,7 @@ function OrderConfirmation() {
 
                         <hr />
 
-                        {/* Ordered Products */}
+                        
 
                         <h5 className="fw-bold mb-3">
                             Ordered Products
@@ -194,7 +194,7 @@ function OrderConfirmation() {
 
                         <hr />
 
-                        {/* Delivery Address */}
+                        
 
                         <h5 className="fw-bold mb-3">
                             Delivery Address
@@ -220,7 +220,7 @@ function OrderConfirmation() {
 
                         <hr />
 
-                        {/* Total Amount */}
+                       
 
                         <div className="d-flex justify-content-between align-items-center">
 
@@ -237,7 +237,7 @@ function OrderConfirmation() {
 
                         </div>
 
-                        {/* Buttons */}
+                        
 
                         <div className="d-flex flex-column flex-md-row gap-3 mt-4">
 

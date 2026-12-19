@@ -6,7 +6,6 @@ function Home() {
     return (
         <>
 
-            {/* Hero Carousel */}
 
             <div id="homeCarousel" className="carousel slide" data-bs-ride="carousel">
 
@@ -18,7 +17,6 @@ function Home() {
 
                 <div className="carousel-inner">
 
-                    {/* First Banner */}
                     <div className="carousel-item active">
                         <img
                             src="https://img.freepik.com/premium-photo/cosmetics-web-banner-design_1281315-5083.jpg?w=996"
@@ -37,7 +35,7 @@ function Home() {
                         </div>
                     </div>
 
-                    {/* Second Banner */}
+                    
                     <div className="carousel-item">
                         <img
                             src="https://img.freepik.com/free-vector/realistic-beauty-sale-banner-design_52683-92665.jpg"
@@ -56,7 +54,6 @@ function Home() {
                         </div>
                     </div>
 
-                    {/* Third Banner */}
                     <div className="carousel-item">
                         <img
                             src="https://i.pinimg.com/736x/24/90/d8/2490d8e72a18674e96fd559285f382f1.jpg"
@@ -97,7 +94,6 @@ function Home() {
 
             </div>
 
-            {/* Shop By Categories */}
 
             <div className="container mt-5">
 
@@ -107,7 +103,6 @@ function Home() {
 
                 <div className="row g-4">
 
-                    {/* Makeup */}
                     <div className="col-6 col-md-4 col-lg-3">
                         <div className="card border-0 shadow-sm h-100 text-center">
 
@@ -129,7 +124,6 @@ function Home() {
                         </div>
                     </div>
 
-                    {/* Skincare */}
                     <div className="col-6 col-md-4 col-lg-3">
                         <div className="card border-0 shadow-sm h-100 text-center">
 
@@ -151,7 +145,6 @@ function Home() {
                         </div>
                     </div>
 
-                    {/* Fragrance */}
                     <div className="col-6 col-md-4 col-lg-3">
                         <div className="card border-0 shadow-sm h-100 text-center">
 
@@ -173,7 +166,6 @@ function Home() {
                         </div>
                     </div>
 
-                    {/* Haircare */}
                     <div className="col-6 col-md-4 col-lg-3">
                         <div className="card border-0 shadow-sm h-100 text-center">
 

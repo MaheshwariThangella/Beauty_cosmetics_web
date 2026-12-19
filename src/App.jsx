@@ -56,7 +56,6 @@ function App() {
 
             </Routes>
 
-            {/* Footer outside Routes */}
             <Footer />
 
 
